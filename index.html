@@ -148,6 +148,20 @@ form.enq{background:var(--white);border:1px solid var(--line);padding:clamp(22px
 .chat input{border:0;border-radius:0}
 .chat form button{border:0;background:var(--gold);padding:0 18px}
 
+.book{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.panel{background:var(--white);border:1px solid var(--line);padding:clamp(18px,3vw,32px)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dish{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.dishes h3{font-size:1.15rem;margin:20px 0 0}
+.qty{display:flex;align-items:center;gap:6px;flex:none}
+.qty button{width:34px;height:34px;border:1px solid var(--gold-d);background:var(--ivory);border-radius:2px}
+.qty output{width:26px;text-align:center;font-weight:700}
+.summary{border-top:3px solid var(--gold);box-shadow:var(--shadow)}
+#order{list-style:none;margin:12px 0 18px}
+#order li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.summary .btn{width:100%;margin-top:16px}
+@media(max-width:960px){.book{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.fields{grid-template-columns:minmax(0,1fr)}}
 .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
 .js .reveal.in{opacity:1;transform:none}
 
@@ -180,6 +194,7 @@ form.enq{background:var(--white);border:1px solid var(--line);padding:clamp(22px
       <li><a href="#about">About</a></li>
       <li><a href="#experiences">Experiences</a></li>
       <li><a href="#dining">Dining</a></li>
+      <li><a href="#book">Book Table</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#location">Location</a></li>
       <li><a class="btn solid" href="#contact">Enquire</a></li>
@@ -197,7 +212,7 @@ form.enq{background:var(--white);border:1px solid var(--line);padding:clamp(22px
         <p class="lead">Down Town is a resort and restaurant in West Tripura for overnight stays, relaxed meals, small parties and easy day outings.</p>
         <div class="actions">
           <a class="btn solid" href="tel:+917085449533"><i class="fa-solid fa-phone"></i> Call 70854 49533</a>
-          <a class="btn" href="#experiences">See what you can do</a>
+          <a class="btn" href="#book">Book a table</a>
         </div>
       </div>
       <div>
@@ -242,7 +257,7 @@ form.enq{background:var(--white);border:1px solid var(--line);padding:clamp(22px
     <article class="exp reveal"><div class="ph"><i class="fa-solid fa-utensils"></i><img loading="lazy" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Illustrative restaurant dining room"></div>
       <div class="exp-body"><h3>Dining</h3><p>Sit down for lunch or dinner with family, friends or colleagues.</p>
       <ul><li><i class="fa-solid fa-circle"></i> For resident guests and local diners</li><li><i class="fa-solid fa-circle"></i> Group tables on request</li><li><i class="fa-solid fa-circle"></i> Call ahead for large parties</li></ul>
-      <button class="more" data-pick="A meal">Reserve a table</button></div></article>
+      <a class="more" href="#book">Reserve a table</a></div></article>
 
     <article class="exp reveal"><div class="ph"><i class="fa-solid fa-cake-candles"></i><img loading="lazy" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80" alt="Illustrative party decorations"></div>
       <div class="exp-body"><h3>Parties</h3><p>Mark a birthday, anniversary, reunion or office get-together without hosting at home.</p>
@@ -275,6 +290,34 @@ form.enq{background:var(--white);border:1px solid var(--line);padding:clamp(22px
       </dl>
       <p style="font-size:.88rem;margin-top:12px">Dishes shown are examples only. The actual menu and prices will be added by the business.</p>
     </div>
+  </div>
+</section>
+
+<section class="sand" id="book">
+  <div class="wrap">
+    <div class="head"><h2>Book your table and meal</h2><p>Choose when you are coming and what you would like to eat. Your booking is confirmed only after our team replies. <span class="tag">Demo menu and time slots</span></p></div>
+    <form class="book" id="booking">
+      <div class="panel">
+        <div class="fields">
+          <div><label for="b-date">Date</label><input type="date" id="b-date" required></div>
+          <div><label for="b-time">Time</label><select id="b-time" required></select></div>
+          <div><label for="b-guests">Guests</label><input type="number" id="b-guests" min="1" max="100" value="2" required></div>
+          <div><label for="b-seat">Occasion</label><select id="b-seat"><option>Regular meal</option><option>Birthday</option><option>Anniversary</option><option>Office or group meal</option></select></div>
+        </div>
+        <div class="dishes" id="dishes"></div>
+      </div>
+      <div class="panel summary">
+        <h3>Your booking</h3>
+        <ul id="order" aria-live="polite"></ul>
+        <div class="fields">
+          <div class="full"><label for="b-name">Your name</label><input id="b-name" autocomplete="name" required></div>
+          <div class="full"><label for="b-phone">Phone number</label><input id="b-phone" type="tel" autocomplete="tel" pattern="[0-9+ ]{10,16}" title="Enter a valid phone number" required></div>
+          <div class="full"><label for="b-note">Food preferences or notes</label><textarea id="b-note" placeholder="Less spicy, vegetarian, child seat"></textarea></div>
+        </div>
+        <button class="btn solid" type="submit"><i class="fa-brands fa-whatsapp"></i> Send booking on WhatsApp</button>
+        <p style="font-size:.86rem;margin-top:10px">WhatsApp opens with your details filled in. Press send there to complete the request.</p>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -405,11 +448,52 @@ form.enq{background:var(--white);border:1px solid var(--line);padding:clamp(22px
   $('#enq').onsubmit=function(e){e.preventDefault();wa('Hello Down Town,\nName: '+$('#e-name').value+'\nPhone: '+$('#e-phone').value+'\nEnquiry: '+$('#e-type').value+'\n'+$('#e-msg').value)};
   $$('[data-pick]').forEach(function(b){b.onclick=function(){$('#e-type').value=b.dataset.pick;$('#contact').scrollIntoView();$('#e-name').focus({preventScroll:true})}});
 
+  var menuData={'Starters':['Paneer tikka','Chicken pakora','Crispy vegetables'],'Rice and biryani':['Chicken biryani','Vegetable pulao','Steamed rice'],'Main course':['Fish curry','Chicken kasha','Paneer butter masala','Dal'],'Breads':['Tandoori roti','Butter naan','Paratha'],'To finish':['Gulab jamun','Ice cream','Tea','Coffee']};
+  var order={}, box=$('#dishes');
+  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+  function summary(){
+    var list=$('#order');list.innerHTML='';
+    var names=Object.keys(order).filter(function(k){return order[k]});
+    if(!names.length)list.appendChild(el('li','','No dishes chosen. You can book only the table.'));
+    names.forEach(function(k){var li=el('li');li.appendChild(el('span','',k));li.appendChild(el('strong','','x '+order[k]));list.appendChild(li)});
+  }
+  box.appendChild(el('p','','Add dishes in advance (optional).'));
+  Object.keys(menuData).forEach(function(group){
+    box.appendChild(el('h3','',group));
+    menuData[group].forEach(function(name){
+      var row=el('div','dish'),q=el('div','qty'),out=el('output','','0');
+      [-1,1].forEach(function(step){
+        var b=el('button','',step<0?'-':'+');b.type='button';b.setAttribute('aria-label',(step<0?'Remove ':'Add ')+name);
+        b.onclick=function(){order[name]=Math.max(0,Math.min(50,(order[name]||0)+step));out.textContent=order[name];summary()};
+        q.appendChild(b);if(step<0)q.appendChild(out);
+      });
+      row.appendChild(el('span','',name));row.appendChild(q);box.appendChild(row);
+    });
+  });
+  summary();
+
+  function today(){var n=new Date();n.setMinutes(n.getMinutes()-n.getTimezoneOffset());return n.toISOString().slice(0,10)}
+  var bDate=$('#b-date'),bTime=$('#b-time');
+  function label(m){var h=Math.floor(m/60);return (h%12||12)+':'+(m%60?'30':'00')+' '+(h<12?'AM':'PM')}
+  function slots(){
+    var now=new Date(),mins=now.getHours()*60+now.getMinutes(),keep=bTime.value;
+    bTime.innerHTML='';bTime.add(new Option('Select time',''));
+    for(var m=11*60;m<=21*60+30;m+=30){if(bDate.value===today()&&m<=mins)continue;bTime.add(new Option(label(m),label(m)))}
+    bTime.value=keep;if(bTime.selectedIndex<0)bTime.value='';
+    bTime.options[0].textContent=bTime.options.length>1?'Select time':'No slots left today';
+  }
+  bDate.min=today();bDate.onchange=slots;slots();
+  $('#booking').onsubmit=function(e){
+    e.preventDefault();slots();if(!e.target.reportValidity())return;
+    var items=Object.keys(order).filter(function(k){return order[k]}).map(function(k){return '- '+k+' x '+order[k]});
+    wa(['Hello Down Town, I would like to book a table.','Name: '+$('#b-name').value,'Phone: '+$('#b-phone').value,'Date: '+bDate.value.split('-').reverse().join('-'),'Time: '+bTime.value,'Guests: '+$('#b-guests').value,'Occasion: '+$('#b-seat').value,'Food order:',items.join('\n')||'Will order at the table','Notes: '+($('#b-note').value||'None'),'Please confirm availability.'].join('\n'));
+  };
+
   var chat=$('#chat'), btn=$('.chat-btn'), log=$('#log');
   var hello='Hello. I am a demo assistant with preset replies. Choose a topic below or type a question.';
   var replies=[
     [/room|stay|night|check/i,'We welcome overnight guests. Please call +91 70854 49533 for room types, rates and check-in timings.'],
-    [/food|menu|eat|dinner|lunch|table|dining/i,'You can see a demo menu in the Dining section. Call for today\'s dishes or to reserve a table.'],
+    [/food|menu|eat|dinner|lunch|table|dining|book/i,'You can see a demo menu in the Dining section. Use Book Table to choose dishes, date and time.'],
     [/party|birthday|anniversary|event/i,'We host parties. Share your date and guest count through the enquiry form and the team can confirm details.'],
     [/outing|day|picnic|team|office/i,'Day outings suit families, friends and office teams. Call to confirm timings and arrangements.'],
     [/where|location|address|map|direction|reach/i,'We are on Bamutia Road, Agartala, West Tripura. The Find us section has a map.'],
